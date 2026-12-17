@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Fish &amp; Teach</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="intro" role="presentation" aria-hidden="true">
+  <div class="in-rayons"></div>
+  <div class="in-bulles"><i style="--x:12%;--s:10px;--t:0s"></i><i style="--x:28%;--s:16px;--t:.5s"></i><i style="--x:46%;--s:8px;--t:.2s"></i><i style="--x:63%;--s:14px;--t:.8s"></i><i style="--x:79%;--s:9px;--t:.35s"></i><i style="--x:90%;--s:18px;--t:.65s"></i></div>
+  <svg class="in-poisson" viewBox="0 0 120 60"><g transform="translate(120 0) scale(-1 1)"><g class="in-corps"><path d="M8 30C28 4 78 4 104 30C78 56 28 56 8 30Z" fill="#ffc83d"/><path d="M96 30L118 12C113 24 113 36 118 48Z" fill="#ff9d2e"/><path d="M40 8C52 -2 66 0 70 10C60 10 50 10 40 8Z" fill="#ff9d2e"/><ellipse cx="52" cy="38" rx="26" ry="8" fill="#fff" opacity=".25"/><circle cx="30" cy="25" r="5" fill="#fff"/><circle cx="31" cy="25" r="2.4" fill="#08142a"/></g></g></svg>
+  <div class="in-titre"><div class="in-nom"><span>Fish</span><span class="et">&amp;</span><span>Teach</span></div><p>Révise. Pêche. Collectionne.</p></div>
+  <button id="introPasser" aria-label="Passer l'animation">Toucher pour passer</button>
+</div>
+<script>
+(function(){
+  var el=document.getElementById("intro");if(!el)return;
+  var calme=false;try{var s=JSON.parse(localStorage.getItem("fishAndTeach.v1")||"{}");calme=!!(s.reglages&&s.reglages.calme)}catch(e){}
+  try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)calme=true}catch(e){}
+  var deja=false;try{deja=sessionStorage.getItem("ft-intro")==="1";sessionStorage.setItem("ft-intro","1")}catch(e){}
+  if(deja){el.remove();return}
+  if(calme)el.classList.add("calme");
+  var fini=false;function fin(){if(fini)return;fini=true;el.classList.add("sortie");setTimeout(function(){el.remove()},520)}
+  el.addEventListener("click",fin);
+  setTimeout(fin,calme?900:3000);
+})();
+</script>
+<header id="top"></header>
+<main id="vue"></main>
+<nav id="nav"></nav>
+<div id="modal" hidden></div>
+<div id="toast" role="status"></div>
+<!-- Données (pour ajouter un fichier de questions ou d'animaux : ajoutez une ligne ici et dans sw.js) -->
+<script src="data/remplacements.js"></script>
+<script src="data/animaux.js"></script>
+<script src="data/animaux-2.js"></script>
+<script src="data/animaux-3.js"></script>
+<script src="data/animaux-4.js"></script>
+<script src="data/pecheurs.js"></script>
+<script src="data/questions/_format.js"></script>
+<script src="data/questions/francais.js"></script>
+<script src="data/questions/maths.js"></script>
+<script src="data/questions/histoire-geo-emc.js"></script>
+<script src="data/questions/sciences.js"></script>
+<script src="data/questions/langues.js"></script>
+<script src="data/questions/orthographe.js"></script>
+<script src="data/questions/cours-francais.js"></script>
+<script src="data/questions/cours-histoire.js"></script>
+<script src="data/questions/cours-geo.js"></script>
+<script src="data/questions/cours-sciences.js"></script>
+<script src="data/questions/cours-langues.js"></script>
+<script src="data/questions/cours-orthographe.js"></script>
+<script src="data/questions/programme-maths.js"></script>
+<script src="data/questions/programme-francais.js"></script>
+<script src="data/questions/programme-histoire-geo-emc.js"></script>
+<script src="data/questions/programme-sciences.js"></script>
+<script src="data/questions/programme-langues.js"></script>
+<script src="data/questions/programme-orthographe.js"></script>
+<!-- Jeu -->
+<script src="js/icones.js"></script>
+<script src="js/core.js"></script>
+<script src="js/collection.js"></script>
+<script src="js/duel.js"></script>
+<script src="js/defis.js"></script>
+<script src="js/tete.js"></script>
+<script src="js/peche.js"></script>
+<script src="js/bilan.js"></script>
+<script src="js/progres.js"></script>
+<script src="js/spectacle.js"></script>
+<script src="js/ecrans.js"></script>
+<script src="js/parents.js"></script>
+<script src="js/controle.js"></script>
+<script src="js/aquarium.js"></script>
+<script>demarrer();</script>
+</body>
+</html>
