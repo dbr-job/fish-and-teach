@@ -3,6 +3,7 @@
    theme("matiere", "identifiant-unique", "Titre", "Fiche mémo (| = nouvelle ligne)", `
    Question|Bonne réponse|Mauvaise|Mauvaise|Explication
    `)
+   
    La 1re réponse est TOUJOURS la bonne (le jeu mélange ensuite).
    La dernière case est TOUJOURS l'explication. 2 à 4 réponses possibles.
    Ne pas utiliser le caractère | à l'intérieur d'un texte.
